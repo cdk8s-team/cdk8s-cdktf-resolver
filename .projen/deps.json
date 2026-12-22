@@ -5,7 +5,7 @@
       "type": "build"
     },
     {
-      "name": "@cdktf/provider-aws",
+      "name": "@cdktn/provider-aws",
       "type": "build"
     },
     {
@@ -41,7 +41,7 @@
       "type": "build"
     },
     {
-      "name": "cdktf-cli",
+      "name": "cdktn-cli",
       "type": "build"
     },
     {
@@ -124,11 +124,12 @@
       "type": "peer"
     },
     {
-      "name": "cdktf",
+      "name": "cdktn",
       "type": "peer"
     },
     {
       "name": "constructs",
+      "version": "^10.6.0",
       "type": "peer"
     }
   ],

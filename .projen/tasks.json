@@ -519,7 +519,7 @@
             "--peer",
             "--no-deprecated",
             "--dep=dev,prod",
-            "--filter=@cdktf/provider-aws,@types/fs-extra,@types/jest,cdk8s-cli,cdktf-cli,eslint-import-resolver-typescript,eslint-plugin-import,fs-extra,jest,jsii-diff,ts-jest,ts-node"
+            "--filter=@cdktn/provider-aws,@types/fs-extra,@types/jest,cdk8s-cli,cdktn-cli,eslint-import-resolver-typescript,eslint-plugin-import,fs-extra,jest,jsii-diff,ts-jest,ts-node"
           ]
         },
         {
@@ -529,7 +529,7 @@
           "execArgs": [
             "yarn",
             "upgrade",
-            "@cdktf/provider-aws",
+            "@cdktn/provider-aws",
             "@stylistic/eslint-plugin",
             "@types/fs-extra",
             "@types/jest",
@@ -537,7 +537,7 @@
             "@typescript-eslint/eslint-plugin",
             "@typescript-eslint/parser",
             "cdk8s-cli",
-            "cdktf-cli",
+            "cdktn-cli",
             "commit-and-tag-version",
             "constructs",
             "eslint-import-resolver-typescript",

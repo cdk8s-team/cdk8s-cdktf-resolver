@@ -33,12 +33,12 @@ test('app', () => {
   }
 
   const bin = path.join(__dirname, '..', '..', 'node_modules', '.bin');
-  const cdktf = path.join(bin, 'cdktf');
+  const cdktn = path.join(bin, 'cdktn');
   const cdk8s = path.join(bin, 'cdk8s');
 
   try {
-    execProgram(`${cdktf} deploy --auto-approve -o ${cdktfOutDir} ${stack1Name} ${stack2Name}`);
-    execProgram(`${cdktf} output --skip-synth --output ${cdktfOutDir} --outputs-file ${outputsFilePath} ${stack1Name} ${stack2Name}`);
+    execProgram(`${cdktn} deploy --auto-approve -o ${cdktfOutDir} ${stack1Name} ${stack2Name}`);
+    execProgram(`${cdktn} output --skip-synth --output ${cdktfOutDir} --outputs-file ${outputsFilePath} ${stack1Name} ${stack2Name}`);
 
     // delete the synthesized app to make sure we don't rely on it in the resolver
     fs.removeSync(cdktfOutDir);
@@ -52,7 +52,7 @@ test('app', () => {
     expect(outputs).toStrictEqual(manifest[0].data.Outputs);
 
   } finally {
-    execProgram(`${cdktf} destroy --auto-approve -o ${cdktfOutDir} ${stack1Name} ${stack2Name}`);
+    execProgram(`${cdktn} destroy --auto-approve -o ${cdktfOutDir} ${stack1Name} ${stack2Name}`);
   }
 
 });
