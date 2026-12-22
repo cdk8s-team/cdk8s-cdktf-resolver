@@ -1,6 +1,6 @@
-import * as aws from '@cdktf/provider-aws';
+import * as aws from '@cdktn/provider-aws';
 import * as k8s from 'cdk8s';
-import * as tf from 'cdktf';
+import * as tf from 'cdktn';
 import { Construct } from 'constructs';
 import * as resolver from '../../src';
 import { buildOutputsData } from '../outputs';

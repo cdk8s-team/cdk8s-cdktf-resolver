@@ -1,6 +1,6 @@
-import * as aws from '@cdktf/provider-aws';
+import * as aws from '@cdktn/provider-aws';
 import * as cdk8s from 'cdk8s';
-import * as tf from 'cdktf';
+import * as tf from 'cdktn';
 import * as outputs from './outputs';
 import * as resolve from '../src/resolve';
 

@@ -2,13 +2,13 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { IResolver, ResolutionContext } from 'cdk8s';
-import { Token, TerraformOutput, TerraformStack, App, ITerraformAddressable } from 'cdktf';
+import { Token, TerraformOutput, TerraformStack, App, ITerraformAddressable } from 'cdktn';
 import { execSync } from './exec';
 
 export interface CdktfResolverProps {
 
   /**
-   * The CDKTF App instance in which the outputs are deinfed in.
+   * The CDK Terrain App instance in which the outputs are deinfed in.
    */
   readonly app: App;
 }
@@ -28,7 +28,7 @@ export class CdktfResolver implements IResolver {
     // detects full resources being passed as values.
     // this is legit in terraform and should resolve
     // to the resource fqn.
-    // see https://github.com/hashicorp/terraform-cdk/blob/main/packages/cdktf/lib/terraform-output.ts#L79
+    // see https://github.com/open-constructs/cdk-terrain/blob/main/packages/cdktn/src/terraform-output.ts
     const addressable = this.isAddressable(context.value);
 
     if (!Token.isUnresolved(context.value) && !addressable) {
@@ -40,9 +40,9 @@ export class CdktfResolver implements IResolver {
       const outputValue = this.fetchOutputValue(output);
       context.replaceValue(outputValue);
     } catch (err) {
-      // if both cdk8s and CDKTF applications are defined within the same file,
-      // a cdk8s synth is going to happen before the CDKTF deployment.
-      // in this case we must swallow the error, otherwise the CDKTF deployment
+      // if both cdk8s and CDK Terrain applications are defined within the same file,
+      // a cdk8s synth is going to happen before the CDK Terrain deployment.
+      // in this case we must swallow the error, otherwise the CDK Terrain deployment
       // won't be able to go through. we replace the value with something to indicate
       // that a fetching attempt was made and failed.
       context.replaceValue(`Failed fetching value for output ${output.node.path}: ${err}`);
@@ -70,7 +70,7 @@ export class CdktfResolver implements IResolver {
       this.app.synth();
 
       const cdktfJson = {
-        // `cdktf output` doesn't actually use this value,
+        // `cdktn output` doesn't actually use this value,
         // so we can put whatever we want here.
         language: 'python',
         app: 'cdktf.out',
@@ -79,12 +79,12 @@ export class CdktfResolver implements IResolver {
       // create our own copy of the synthesized app so we can safely clean it up
       copyDirectory(this.app.outdir, path.join(projectDir, cdktfJson.app));
 
-      // write the configuration file as it is required for any cdktf command
+      // write the configuration file as it is required for any cdktn command
       fs.writeFileSync(path.join(projectDir, 'cdktf.json'), JSON.stringify(cdktfJson));
 
       const stacks = this.app.node.findAll().filter(c => TerraformStack.isStack(c)).map(c => c.node.id);
 
-      const command = ['cdktf output',
+      const command = ['cdktn output',
         '--skip-synth',
         `--output ${cdktfJson.app}`,
         `--outputs-file ${outputsFile}`,

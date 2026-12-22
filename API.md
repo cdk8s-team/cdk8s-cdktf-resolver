@@ -17,7 +17,7 @@ const cdktfResolverProps: CdktfResolverProps = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#@cdk8s/cdktf-resolver.CdktfResolverProps.property.app">app</a></code> | <code>cdktf.App</code> | The CDKTF App instance in which the outputs are deinfed in. |
+| <code><a href="#@cdk8s/cdktf-resolver.CdktfResolverProps.property.app">app</a></code> | <code>cdktn.App</code> | The CDK Terrain App instance in which the outputs are deinfed in. |
 
 ---
 
@@ -27,9 +27,9 @@ const cdktfResolverProps: CdktfResolverProps = { ... }
 public readonly app: App;
 ```
 
-- *Type:* cdktf.App
+- *Type:* cdktn.App
 
-The CDKTF App instance in which the outputs are deinfed in.
+The CDK Terrain App instance in which the outputs are deinfed in.
 
 ---
 

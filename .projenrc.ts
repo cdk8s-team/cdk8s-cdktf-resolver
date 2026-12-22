@@ -5,8 +5,8 @@ const project = new Cdk8sTeamJsiiProject({
   name: '@cdk8s/cdktf-resolver',
   projenrcTs: true,
   release: true,
-  devDeps: ['@cdk8s/projen-common', 'cdktf-cli', 'cdk8s-cli', '@cdktf/provider-aws', 'fs-extra', '@types/fs-extra'],
-  peerDeps: ['cdktf', 'cdk8s', 'constructs'],
+  devDeps: ['@cdk8s/projen-common', 'cdktn-cli', 'cdk8s-cli', '@cdktn/provider-aws', 'fs-extra', '@types/fs-extra'],
+  peerDeps: ['cdktn', 'cdk8s', 'constructs@^10.6.0'],
   jsiiVersion: '^5',
   releaseWorkflowSetupSteps: [
     {

@@ -1,6 +1,6 @@
-import * as tf from 'cdktf';
+import * as tf from 'cdktn';
 
-// this function simulates how `cdktf output` builds the outputs dictionary so we can
+// this function simulates how `cdktn output` builds the outputs dictionary so we can
 // assert against the actual structure.
 export function buildOutputsData(app: tf.App, value: (output: tf.TerraformOutput) => string) {
 

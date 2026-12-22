@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@cdk8s/projen-common": "0.1.70",
-    "@cdktf/provider-aws": "^19.65.1",
+    "@cdktn/provider-aws": "^26.1.0",
     "@stylistic/eslint-plugin": "^2",
     "@types/fs-extra": "^11.0.4",
     "@types/jest": "^29",
@@ -53,10 +53,10 @@
     "@typescript-eslint/parser": "^8",
     "cdk8s": "^2.68.91",
     "cdk8s-cli": "^2.207.99",
-    "cdktf": "^0.20.8",
-    "cdktf-cli": "^0.21.0",
+    "cdktn": "0.25.3",
+    "cdktn-cli": "^0.25.3",
     "commit-and-tag-version": "^13",
-    "constructs": "^10.3.0",
+    "constructs": "10.6.0",
     "eslint": "^9",
     "eslint-import-resolver-typescript": "^3.10.1",
     "eslint-plugin-import": "^2.32.0",
@@ -75,8 +75,8 @@
   },
   "peerDependencies": {
     "cdk8s": "^2.68.91",
-    "cdktf": "^0.20.8",
-    "constructs": "^10.3.0"
+    "cdktn": "^0.25.3",
+    "constructs": "^10.6.0"
   },
   "resolutions": {
     "cross-spawn": "^7.0.6"
